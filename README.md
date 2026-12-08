@@ -6,7 +6,9 @@ Tarayıcıda çalışan, Forza tarzı açık dünya yarış oyunu (Three.js + Ra
 
 - 3 harita: Viraj Vadisi, Ege Sahili, Kar Dağları
 - Serbest sürüş ve yarışlar (Speedway GP, Büyük Tur, Dağ Tırmanışı)
-- 6 araba: Porsche 911 Carrera 4S, 1975 Porsche 911 Turbo (930), Toyota GR Supra GT300, Nissan Skyline GT-R (R34), BMW M4 (F82), Honda NSX (1990)
+- 11 araba: Porsche 911 Carrera 4S, 1975 Porsche 911 Turbo (930), Toyota GR Supra GT300, Nissan Skyline GT-R (R34), BMW M4 (F82), Honda NSX (1990), Dodge Challenger SRT, Mercedes G-Sınıfı, Lancia Delta HF Integrale Evo 2, Ford F-150 Raptor, 1965 Ford Mustang
+- Simge yapılar (Sketchfab): rüzgâr türbinleri, radyo kulesi, otoyol benzinliği; Ege Sahili'nde deniz feneri, yel değirmenleri ve antik tapınak kalıntıları
+- Speedway: sponsor çadırları, dalgalanan bayraklar ve özgün (kurgusal) sponsor panoları
 - Gerçekçi kokpit: dönen direksiyon, direksiyonu tutan gerçek eller ve kollar (Sketchfab), kol saati, vites kolu, araç içi ekranlar, çalışan dikiz aynası
 - Otomatik, manuel (H) ve sıralı şanzıman; yüksek devirde yanlış vites motoru yakar
 - Bilgisayar (klavye / gamepad) ve dokunmatik ekran desteği
