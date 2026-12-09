@@ -11,7 +11,7 @@ Tarayıcıda çalışan, Forza tarzı açık dünya yarış oyunu (Three.js + Ra
 - Speedway: sponsor çadırları, dalgalanan bayraklar ve özgün (kurgusal) sponsor panoları
 - Gerçekçi kokpit: dönen direksiyon, direksiyonu tutan gerçek eller ve kollar (Sketchfab), kol saati, vites kolu, araç içi ekranlar, çalışan dikiz aynası
 - Otomatik, manuel (H) ve sıralı şanzıman; yüksek devirde yanlış vites motoru yakar
-- Bilgisayar (klavye / gamepad) ve dokunmatik ekran desteği
+- Bilgisayar (klavye / gamepad) ve dokunmatik ekran desteği; telefonda akıcılık için otomatik mobil grafik ayarı ve kare hızına göre ayarlanan çözünürlük
 
 Kontroller: W/S gaz-fren, A/D direksiyon, E/Q vites, G şanzıman modu, C kamera, M harita, Esc duraklat.
 

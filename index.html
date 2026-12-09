@@ -120,10 +120,11 @@ input[type=range] { width: 160px; accent-color: var(--acc); }
 #touch[data-steer="pad"] .l, #touch[data-steer="pad"] .r { display: none; }
 #touch[data-steer="buttons"] .pad { display: none; }
 #touch .sm { width: 52px; height: 44px; font-size: 13px; top: max(12px, env(safe-area-inset-top)); }
-#touch .pz { left: 50%; transform: translateX(-80px); }
-#touch .cm { left: 50%; transform: translateX(-24px); }
-#touch .rs { left: 50%; transform: translateX(32px); }
-#touch .gx { left: 50%; transform: translateX(88px); width: 60px; font-size: 12px; }
+/* small buttons sit left of the minimap, clear of the race info on the left */
+#touch .gx { right: calc(max(16px, env(safe-area-inset-right)) + 124px); width: 60px; font-size: 12px; }
+#touch .rs { right: calc(max(16px, env(safe-area-inset-right)) + 192px); }
+#touch .cm { right: calc(max(16px, env(safe-area-inset-right)) + 252px); }
+#touch .pz { right: calc(max(16px, env(safe-area-inset-right)) + 312px); }
 #speedo .gm { pointer-events: auto; cursor: pointer; }
 body.cockpit #speedo { transform: scale(.72); transform-origin: right bottom; opacity: .9; }
 body.cockpit.touch #speedo { transform: scale(.45); transform-origin: left bottom; }
@@ -131,7 +132,19 @@ body.touch #speedo { transform: scale(.55); transform-origin: left bottom; left:
 body.touch #assist { display: none; }
 body.touch #minimap { width: 112px; height: 112px; }
 body.touch #region { width: 112px; font-size: 9px; top: calc(max(14px, env(safe-area-inset-top)) + 116px); }
+body.touch #raceinfo { gap: 14px; max-width: calc(100vw - 420px); }
 body.touch #raceinfo .val { font-size: 24px; }
+body.touch #raceinfo .val[style] { font-size: 16px !important; }
+body.touch #raceinfo .lbl { font-size: 9px; }
+body.touch #toast { top: calc(max(12px, env(safe-area-inset-top)) + 58px); font-size: 13px; }
+.col > * { flex-shrink: 0; }
+.side { max-height: 100dvh; box-sizing: border-box; }
+/* phone held in portrait while driving: ask to turn it */
+#rotate { display: none; position: fixed; inset: 0; z-index: 60; background: #0b0c0f; color: var(--txt); flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 24px; }
+#rotate svg { width: 72px; height: 72px; }
+#rotate p { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+#rotate small { color: var(--mut); font-size: 13px; }
+@media (orientation: portrait) { body.touch.driving #rotate { display: flex; } }
 body.touch #raceinfo .times { font-size: 12px; }
 body.touch #msg { font-size: clamp(32px, 7vw, 64px); top: 22%; }
 /* map */
@@ -144,10 +157,25 @@ body.touch #msg { font-size: clamp(32px, 7vw, 64px); top: 22%; }
 .keys kbd { display: inline-block; min-width: 26px; padding: 3px 7px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 4px; background: rgba(255,255,255,.06); font-family: inherit; font-weight: 700; font-size: 12px; text-align: center; margin-right: 3px; }
 .credits p { color: var(--mut); font-size: 13px; line-height: 1.6; }
 @media (max-height: 520px) { .logo { font-size: 54px; } .side { padding-top: 14px; } .btn { padding: 10px 16px; } .sub { margin-bottom: 12px; } }
+/* landscape phones: menus in two columns so every button fits without scrolling */
+@media (max-height: 520px) and (min-width: 560px) {
+  .side.col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; width: min(600px, 74vw); padding-bottom: 14px; }
+  .side.col > .logo, .side.col > .sub, .side.col > .kicker, .side.col > h2, .side.col > .primary { grid-column: 1 / -1; }
+  .side.col > h2 { margin-bottom: 6px; font-size: 24px; }
+  .logo { font-size: 46px; } .sub { margin-bottom: 6px; font-size: 11px; }
+  .btn { padding: 9px 14px; font-size: 14px; } .btn small { font-size: 11px; }
+  .wide { padding: 16px; max-height: 96dvh; } h2 { font-size: 24px; margin-bottom: 10px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; } .card { padding: 12px; } .card .mapPrev { height: 60px; }
+  #garage .panel { bottom: 10px; padding: 12px 14px; width: min(400px, 56vw); max-height: calc(100dvh - 20px); overflow-y: auto; box-sizing: border-box; }
+  #garage .carname { font-size: 20px; } .stat { margin: 3px 0; } .swatches { margin: 8px 0 2px; } #garage .gbx { margin-top: 8px; }
+  #garage .arrows { top: auto; bottom: 14px; left: auto; right: max(14px, env(safe-area-inset-right)); gap: 10px; padding: 0; }
+}
+@media (max-height: 400px) { .btn small { display: none; } }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M20 8a8 8 0 0 1 0 8"/><path d="M18.5 15.5 20 16l.5-1.5"/></svg><p>Telefonu yan çevir</p><small>VİRAJ yatay ekranda oynanır.</small></div>
 
 <div id="loading">
   <div class="logo title">Vİ<span>RAJ</span></div>
