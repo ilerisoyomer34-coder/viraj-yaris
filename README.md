@@ -12,7 +12,7 @@ Tarayıcıda çalışan, Forza tarzı açık dünya yarış oyunu (Three.js + Ra
 - Gerçekçi kokpit: dönen direksiyon, direksiyonu tutan eldivenli FPS kolları (Sketchfab), kol saati, vites kolu, torpido üstünde canlı ekran, çalışan dikiz aynası; F-150 Raptor ve BMW M4'te modelin kendi gerçek iç mekanı ve direksiyonu
 - Garajda modifiye: motor, turbo, lastik, fren, süspansiyon (alçaltma), hafifletme, jant rengi, cam filmi, spoiler, neon
 - Otomatik, manuel (H) ve sıralı şanzıman; yüksek devirde yanlış vites motoru yakar
-- Bilgisayar (klavye / gamepad) ve dokunmatik ekran desteği; telefonda akıcılık için otomatik mobil grafik ayarı ve kare hızına göre ayarlanan çözünürlük
+- Bilgisayar (klavye / gamepad) ve dokunmatik ekran desteği; telefonda da Yüksek grafik kalitesi, akıcılık için görüntüyü değiştirmeyen optimizasyonlar
 
 Kontroller: W/S gaz-fren, A/D direksiyon, E/Q vites, G şanzıman modu, C kamera, M harita, Esc duraklat.
 
