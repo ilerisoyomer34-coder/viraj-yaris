@@ -57,7 +57,8 @@
   },
   "paint": [
    "paint"
-  ]
+  ],
+  "steering": null
  },
  "turbo930": {
   "id": "turbo930",
@@ -309,7 +310,13 @@
   "paint": [
    "chassis.009"
   ],
-  "steering": null
+  "steering": {
+   "center": [
+    0.359,
+    0.803,
+    0.26
+   ]
+  }
  },
  "nsx": {
   "id": "nsx",
@@ -612,7 +619,13 @@
   "paint": [
    "F-150_Paint"
   ],
-  "steering": null
+  "steering": {
+   "center": [
+    0.459,
+    1.44,
+    0.572
+   ]
+  }
  },
  "mustang65": {
   "id": "mustang65",

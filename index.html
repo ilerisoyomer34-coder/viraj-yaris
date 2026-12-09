@@ -62,6 +62,18 @@ h2 { font-size: 30px; margin: 0 0 18px; }
 .sw.sel { border-color: #fff; box-shadow: 0 0 0 3px var(--acc); }
 .arrows { position: absolute; top: 50%; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 18px; pointer-events: none; }
 .arrows .btn { pointer-events: auto; font-size: 22px; padding: 10px 16px; }
+/* tuning */
+#tune { z-index: 25; }
+#garage.tuning .panel, #garage.tuning .arrows { display: none; }
+#tune .tpanel { position: absolute; right: max(18px, env(safe-area-inset-right)); top: 18px; bottom: 18px; width: min(560px, 94vw); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-sizing: border-box; }
+#tune h2 { margin-bottom: 6px; }
+.tstats { color: var(--mut); font-size: 13px; margin-bottom: 4px; } .tstats b { color: var(--txt); }
+.trow { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; margin: 7px 0; }
+.trow label { color: var(--mut); font-size: 13px; }
+.trow .seg button { padding: 7px 10px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.trow .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); display: inline-block; }
+.tuned { margin-top: 8px; font-size: 11px; font-weight: 800; letter-spacing: .2em; color: var(--acc2); }
+@media (max-height: 520px) { #tune .tpanel { top: 8px; bottom: 8px; padding: 12px 14px; } .trow { margin: 4px 0; grid-template-columns: 96px 1fr; } }
 /* settings */
 .set { display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; align-items: center; }
 .set label { color: var(--mut); font-size: 14px; }
@@ -225,7 +237,7 @@ body.touch #msg { font-size: clamp(32px, 7vw, 64px); top: 22%; }
     <div id="gStats"></div>
     <div class="swatches" id="gPaint"></div>
     <div class="gbx"><span>Şanzıman</span><div class="seg" id="gGear"><button data-v="auto">Otomatik</button><button data-v="h">Manuel (H)</button><button data-v="seq">Sıralı</button></div></div>
-    <div class="row" style="margin-top:14px"><button class="btn" data-go="menu">◂ Geri</button><button class="btn primary" id="gSelect">Seç</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn" data-go="menu">◂ Geri</button><button class="btn" id="gTune">Modifiye</button><button class="btn primary" id="gSelect">Seç</button></div>
   </div>
 </div>
 
@@ -295,6 +307,15 @@ body.touch #msg { font-size: clamp(32px, 7vw, 64px); top: 22%; }
   <div class="tb sm cm" data-tap="camera">KAM</div>
   <div class="tb sm rs" data-tap="reset">↺</div>
   <div class="tb sm gx" data-tap="gearbox" id="tGear">OTO</div>
+</div>
+
+<div id="tune" class="screen hidden">
+  <div class="tpanel">
+    <div class="kicker">Modifiye</div><h2 class="title" id="tuneCar"></h2>
+    <div id="tuneStats" class="tstats"></div>
+    <div id="tuneBody"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="tuneBack">◂ Garaja dön</button><button class="btn" id="tuneReset">Stoka döndür</button></div>
+  </div>
 </div>
 
 <div id="pause" class="screen shade hidden">
